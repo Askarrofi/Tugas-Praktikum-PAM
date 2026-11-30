@@ -7,10 +7,11 @@ data class FormLaporanUiState(
     val sedangMengirim: Boolean = false,
     val pesan: String? = null
 ) {
+    val galatJudul: String?
+        get() = if (judul.isNotEmpty() && judul.trim().length < 3) "Minimal 3 huruf" else null
+
     val bisaKirim: Boolean
         get() = !sedangMengirim &&
-                judul.isNotBlank() &&
+                judul.trim().length >= 3 &&
                 lokasi.isNotBlank()
-    // benar bila tidak sedang mengirim,
-    // serta judul dan lokasi sudah terisi
 }
