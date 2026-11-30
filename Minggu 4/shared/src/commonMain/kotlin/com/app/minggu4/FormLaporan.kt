@@ -11,8 +11,8 @@ import androidx.compose.runtime.setValue
 
 @Composable
 fun FormLaporan() {
-    var judul by mutableStateOf("")
-    var lokasi by mutableStateOf("")
+    var judul by remember { mutableStateOf("") }
+    var lokasi by remember { mutableStateOf("") }
     Column {
         TextField(judul, { judul = it }, label = { Text("Judul") })
         TextField(lokasi, { lokasi = it }, label = { Text("Lokasi") })
