@@ -7,11 +7,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 
 @Composable
-fun KolomTeks(label: String, value: String, onValueChange: (String) -> Unit) {
-    var isi by remember { mutableStateOf(value) }
+fun KolomTeks(
+    label: String,
+    value: String,
+    onValueChange: (String) -> Unit
+) {
     OutlinedTextField(
-        value = isi,
-        onValueChange = { isi = it; onValueChange(it) },
+        value = value,
+        onValueChange = onValueChange,
         label = { Text(label) }
     )
 }
