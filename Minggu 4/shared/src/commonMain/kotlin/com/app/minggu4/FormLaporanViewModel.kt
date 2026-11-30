@@ -21,7 +21,8 @@ class FormLaporanViewModel : ViewModel() {
         if (!_uiState.value.bisaKirim) return
         viewModelScope.launch {
             _uiState.update { it.copy(sedangMengirim = true) }
-            delay(800) // Pertemuan 6: diganti panggilan server
+            delay(800)
+            PenyimpananLaporan.tambah(_uiState.value.judul, _uiState.value.lokasi)
             _uiState.value = FormLaporanUiState(pesan = "Laporan terkirim")
         }
     }
