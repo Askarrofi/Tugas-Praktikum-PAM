@@ -14,7 +14,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 
 @Composable
 fun FormLaporanScreen(
-    vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() }
+    vm: FormLaporanViewModel = viewModel { FormLaporanViewModel() },
+    selesai: () -> Unit
 ) {
     val state by vm.uiState.collectAsState()
     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
