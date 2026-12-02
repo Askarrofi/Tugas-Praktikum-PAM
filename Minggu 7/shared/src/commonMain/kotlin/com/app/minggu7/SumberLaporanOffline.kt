@@ -36,9 +36,9 @@ class SumberLaporanOffline(
     fun pantauSemua(): Flow<List<Laporan>> = pantauSemua(db)
 
     suspend fun segarkan() {
-        val dariServer = api.semua() // bisa gagal
+        db.laporanQueries.hapusSemua()
+        val dariServer = api.semua()
         db.transaction {
-            db.laporanQueries.hapusSemua()
             dariServer.forEach {
                 db.laporanQueries.simpan(
                     it.id.toLong(), it.judul, it.lokasi, it.status, it.petugas

@@ -29,7 +29,6 @@ import com.app.minggu5.RuteProfil
 import com.app.minggu5.TAB
 import com.app.minggu5.pindahTab
 import com.app.minggu6.DetailViewModel
-import com.app.minggu6.FormLaporanScreen
 import com.app.minggu6.LaporanApi
 import com.app.minggu6.Sumber
 import com.app.minggu6.SumberLaporanJaringan
