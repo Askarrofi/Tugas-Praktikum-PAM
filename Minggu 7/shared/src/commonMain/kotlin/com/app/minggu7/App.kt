@@ -1,49 +1,27 @@
-//package com.app.minggu7
-//
-//import androidx.compose.animation.AnimatedVisibility
-//import androidx.compose.foundation.Image
-//import androidx.compose.foundation.background
-//import androidx.compose.foundation.layout.Column
-//import androidx.compose.foundation.layout.fillMaxSize
-//import androidx.compose.foundation.layout.fillMaxWidth
-//import androidx.compose.foundation.layout.safeContentPadding
-//import androidx.compose.material3.Button
-//import androidx.compose.material3.MaterialTheme
-//import androidx.compose.material3.Text
-//import androidx.compose.runtime.*
-//import androidx.compose.ui.Alignment
-//import androidx.compose.ui.Modifier
-//import androidx.compose.ui.tooling.preview.Preview
-//import org.jetbrains.compose.resources.painterResource
-//
-//import minggu7.shared.generated.resources.Res
-//import minggu7.shared.generated.resources.compose_multiplatform
-//
-//@Composable
-//@Preview
-//fun App() {
-//    MaterialTheme {
-//        var showContent by remember { mutableStateOf(false) }
-//        Column(
-//            modifier = Modifier
-//                .background(MaterialTheme.colorScheme.primaryContainer)
-//                .safeContentPadding()
-//                .fillMaxSize(),
-//            horizontalAlignment = Alignment.CenterHorizontally,
-//        ) {
-//            Button(onClick = { showContent = !showContent }) {
-//                Text("Click me!")
-//            }
-//            AnimatedVisibility(showContent) {
-//                val greeting = remember { Greeting().greet() }
-//                Column(
-//                    modifier = Modifier.fillMaxWidth(),
-//                    horizontalAlignment = Alignment.CenterHorizontally,
-//                ) {
-//                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-//                    Text("Compose: $greeting")
-//                }
-//            }
-//        }
-//    }
-//}
+package com.app.minggu7
+
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import id.ac.itera.laporkampus.db.LaporKampusDb
+import id.ac.itera.laporkampus.db.LaporanEntity
+
+@Composable
+fun App(driverFactory: DriverFactory) = MaterialTheme {
+    val db = remember { LaporKampusDb(driverFactory.createDriver()) }
+    val q = db.laporanQueries
+
+    LaunchedEffect(Unit) {
+        q.simpan(7, "AC mati", "GKU 1 R201", "Diproses", "Pak Joko")
+        q.simpan(8, "Kursi patah", "GKU 2 R305", "Baru", null)
+
+        val semua: List<LaporanEntity> = q.semua().executeAsList()
+        val satu: LaporanEntity? = q.byId(7).executeAsOneOrNull()
+        println("Semua: $semua")
+        println("Satu: $satu")
+    }
+
+    Text("Cek hasil query di Logcat / Terminal")
+}
