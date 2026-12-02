@@ -10,8 +10,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 
 sealed class DetailUiState {
-    val laporan: Any
-
     data object Memuat : DetailUiState()
     data class Ada(val laporan: Laporan) : DetailUiState()
     data object TidakDitemukan : DetailUiState()
