@@ -1,49 +1,80 @@
 package com.app.minggu6
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.safeContentPadding
-import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
-import androidx.compose.ui.Alignment
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
-import org.jetbrains.compose.resources.painterResource
-
-import minggu6.shared.generated.resources.Res
-import minggu6.shared.generated.resources.compose_multiplatform
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavDestination.Companion.hasRoute
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.toRoute
+import com.app.minggu4.Laporan
+import com.app.minggu5.LayarDetail
+import com.app.minggu5.RuteAsisten
+import com.app.minggu5.RuteBeranda
+import com.app.minggu5.RuteDetail
+import com.app.minggu5.RuteForm
+import com.app.minggu5.RuteProfil
+import com.app.minggu5.TAB
+import com.app.minggu5.pindahTab
 
 @Composable
-@Preview
-fun App() {
-    MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(
-            modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
+fun App() = MaterialTheme {
+    LaporKampusApp()
+}
+
+@Composable
+fun LaporKampusApp() {
+    val sumber: Sumber<Laporan> = remember {
+        SumberLaporanJaringan(LaporanApi(buatClient()))
+    }
+    // sebelumnya: remember { SumberLaporanPalsu() }
+    val nav = rememberNavController()
+    Scaffold(bottomBar = {
+        NavigationBar {
+            val entry by nav.currentBackStackEntryAsState()
+            TAB.forEach { tab ->
+                NavigationBarItem(
+                    selected = entry?.destination?.hasRoute(tab.rute::class) == true,
+                    onClick = { pindahTab(nav, tab.rute) },
+                    icon = { Icon(tab.ikon, contentDescription = null) },
+                    label = { Text(tab.label) }
+                )
             }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
-                }
+        }
+    }) { padding ->
+        NavHost(nav, startDestination = RuteBeranda, modifier = Modifier.padding(padding)) {
+            composable<RuteBeranda> {
+                val vm = viewModel { DaftarViewModel(sumber) }
+                DaftarScreen(
+                    vm,
+                    bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
+                    bukaForm = { nav.navigate(RuteForm) }
+                )
             }
+            composable<RuteDetail> { entry ->
+                val id = entry.toRoute<RuteDetail>().id
+                val vm = viewModel { DetailViewModel(id, sumber) }
+                val state by vm.uiState.collectAsState()
+                LayarDetail(state, kembali = { nav.popBackStack() })
+            }
+            composable<RuteForm> {
+                val vm = viewModel { FormLaporanViewModel(sumber) }
+                FormLaporanScreen(selesai = { nav.popBackStack() }, vm = vm)
+            }
+            composable<RuteAsisten> { Text("Asisten AI, diisi di Modul 9") }
+            composable<RuteProfil> { Text("Profil") }
         }
     }
 }
