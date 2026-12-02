@@ -8,8 +8,10 @@ import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -42,13 +44,15 @@ fun LaporKampusApp() {
         NavHost(nav, startDestination = RuteBeranda, modifier = Modifier.padding(padding)) {
             composable<RuteBeranda> {
                 LayarDaftar(
-                    bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
+                    bukaDetail = { id -> nav.navigate(RuteDetail(999)) },
                     bukaForm = { nav.navigate(RuteForm) }
                 )
             }
             composable<RuteDetail> { entry ->
-                val rute: RuteDetail = entry.toRoute()
-                LayarDetail(id = rute.id, kembali = { nav.popBackStack() })
+                val id = entry.toRoute<RuteDetail>().id
+                val vm = viewModel { DetailViewModel(id) }
+                val state by vm.uiState.collectAsState()
+                LayarDetail(state, kembali = { nav.popBackStack() })
             }
             composable<RuteForm> {
                 FormLaporanScreen(selesai = { nav.popBackStack() })
