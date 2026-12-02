@@ -44,7 +44,7 @@ fun LaporKampusApp() {
         NavHost(nav, startDestination = RuteBeranda, modifier = Modifier.padding(padding)) {
             composable<RuteBeranda> {
                 LayarDaftar(
-                    bukaDetail = { id -> nav.navigate(RuteDetail(999)) },
+                    bukaDetail = { id -> nav.navigate(RuteDetail(id)) },
                     bukaForm = { nav.navigate(RuteForm) }
                 )
             }
