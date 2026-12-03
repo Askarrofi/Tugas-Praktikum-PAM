@@ -8,6 +8,6 @@ fun main() = application {
         onCloseRequest = ::exitApplication,
         title = "Minggu7",
     ) {
-        App()
+        App(DriverFactory())
     }
 }
