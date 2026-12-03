@@ -1,5 +1,6 @@
 package ui
 
+import com.app.minggu4.FormLaporanUiState
 import kotlin.test.Test
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
@@ -7,9 +8,9 @@ import kotlin.test.assertTrue
 class FormLaporanUiStateTest {
     @Test
     fun formKosongTidakBisaDikirim() {
-        val state = FormLaporanUiState()      // Arrange
-        val hasil = state.bisaKirim           // Act
-        assertFalse(hasil)                    // Assert
+        val state = FormLaporanUiState()
+        val hasil = state.bisaKirim
+        assertFalse(hasil)
     }
 
     @Test

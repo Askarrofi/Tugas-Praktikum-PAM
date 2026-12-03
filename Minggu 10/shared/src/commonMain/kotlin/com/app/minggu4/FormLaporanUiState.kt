@@ -13,5 +13,5 @@ data class FormLaporanUiState(
     val bisaKirim: Boolean
         get() = !sedangMengirim &&
                 judul.trim().length >= 3 &&
-                lokasi.isNotBlank()
+                lokasi.isNotEmpty()
 }
