@@ -1,5 +1,6 @@
 package com.app.minggu9
 
+import AsistenGemini
 import AsistenLaporan
 import AsistenPalsu
 import AsistenScreen
@@ -27,6 +28,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import buatClientGemini
 import com.app.minggu4.Laporan
 import com.app.minggu5.LayarDetail
 import com.app.minggu5.RuteAsisten
@@ -94,7 +96,7 @@ fun LaporKampusApp(kunci: String) {
                 FormLaporanScreen(selesai = { nav.popBackStack() }, vm = vm)
             }
             composable<RuteAsisten> {
-                val asisten: AsistenLaporan = remember { AsistenPalsu() }
+                val asisten: AsistenLaporan = remember { AsistenGemini(buatClientGemini(), kunci) }
 
                 val vm = viewModel { AsistenViewModel(asisten) }
                 AsistenScreen(

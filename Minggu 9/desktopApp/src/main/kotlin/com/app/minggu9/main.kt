@@ -8,6 +8,6 @@ fun main() = application {
         onCloseRequest = ::exitApplication,
         title = "Minggu9",
     ) {
-        App()
+        App(kunci = System.getenv("GEMINI_API_KEY") ?: "")
     }
 }
