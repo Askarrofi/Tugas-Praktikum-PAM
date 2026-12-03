@@ -32,3 +32,5 @@ fun TombolFoto(onFoto: (Bitmap?) -> Unit) {
         if (ditolak) Text("Tanpa foto, laporan tetap terkirim.")
     }
 }
+
+fun rememberLauncherForActivityResult(takePicturePreview: Any, function: () -> Unit) {}
