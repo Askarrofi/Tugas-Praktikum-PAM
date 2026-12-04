@@ -1,5 +1,3 @@
-package com.app.minggu6
-
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,7 +15,8 @@ fun DaftarScreen(vm: DaftarViewModel, bukaDetail: (Int) -> Unit, bukaForm: () ->
     val state by vm.uiState.collectAsState()
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
         when (val s = state) {
-            DaftarUiState.Memuat -> CircularProgressIndicator()
+            DaftarUiState.Memuat ->
+                CircularProgressIndicator()
             is DaftarUiState.Berhasil -> LayarDaftar(s.laporan, bukaDetail, bukaForm)
             is DaftarUiState.Gagal -> PesanGagal(s.pesan, vm::muat)
         }
