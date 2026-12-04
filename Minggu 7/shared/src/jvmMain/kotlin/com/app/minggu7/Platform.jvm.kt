@@ -1,7 +1,9 @@
-package com.app.minggu7
+import androidx.compose.ui.window.Window
+import androidx.compose.ui.window.application
+import com.app.minggu7.App
 
-class JVMPlatform: Platform {
-    override val name: String = "Java ${System.getProperty("java.version")}"
+fun main() = application {
+    Window(onCloseRequest = ::exitApplication, title = "LaporKampus") {
+        App(driverFactory = DriverFactory())
+    }
 }
-
-actual fun getPlatform(): Platform = JVMPlatform()

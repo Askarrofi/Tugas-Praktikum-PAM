@@ -1,5 +1,3 @@
-package com.app.minggu7
-
 import app.cash.sqldelight.db.SqlDriver
 import app.cash.sqldelight.driver.jdbc.sqlite.JdbcSqliteDriver
 import id.ac.itera.laporkampus.db.LaporKampusDb
